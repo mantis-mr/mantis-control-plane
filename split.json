@@ -1,0 +1,31 @@
+{
+  "upstream": "https://github.com/Netflix/mantis",
+  "upstream_branch": "master",
+  "upstream_commit": "a62cebaf833a65463b3e0222640701525950e2b7",
+  "upstream_release": "v5.0.3 (latest tag; HEAD is ahead of it)",
+  "repository": "mantis-control-plane",
+  "kind": "service",
+  "modules": [
+    "mantis-control-plane-server",
+    "mantis-common-akka"
+  ],
+  "unbuilt_modules": [
+    "mantis-control-plane-store-dynamodb"
+  ],
+  "path_renames": {
+    "mantis-control-plane/mantis-control-plane-server/": "mantis-control-plane-server/",
+    "mantis-common-akka/": "mantis-common-akka/",
+    "mantis-control-plane/mantis-control-plane-store/mantis-control-plane-store-dynamodb/": "mantis-control-plane-store-dynamodb/",
+    "README.md": "UPSTREAM-README.md"
+  },
+  "historical_paths": 487,
+  "requires": [
+    "mantis-common",
+    "mantis-runtime",
+    "mantis-control-plane-api"
+  ],
+  "used_by": [
+    "mantis-testcontainers"
+  ],
+  "workspace_version": "5.0.3"
+}

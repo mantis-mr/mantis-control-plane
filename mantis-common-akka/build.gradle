@@ -15,7 +15,7 @@
  */
 
 dependencies {
-    api project(":mantis-common")
+    api "io.mantisrx:mantis-common:${mantisVersion}"
     // spectatorApi should be packaged at entry point level to avoid version conflicts.
     compileOnly libraries.spectatorApi
 

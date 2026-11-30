@@ -29,8 +29,8 @@ ext {
 
 dependencies {
     api project(':mantis-common-akka')
-    api project(':mantis-control-plane:mantis-control-plane-core')
-    api project(':mantis-control-plane:mantis-control-plane-dynamodb')
+    api "io.mantisrx:mantis-control-plane-core:${mantisVersion}"
+    api "io.mantisrx:mantis-control-plane-dynamodb:${mantisVersion}"
 
     api libraries.akkaHttp
     api libraries.akkaHttpJackson
@@ -56,8 +56,8 @@ dependencies {
     testImplementation libraries.junit4
     testImplementation libraries.mockitoCore3
     testImplementation "org.testng:testng:$testngVersion"
-    testImplementation testFixtures(project(":mantis-common"))
-    testImplementation testFixtures(project(":mantis-control-plane:mantis-control-plane-core"))
+    testImplementation testFixtures("io.mantisrx:mantis-common:${mantisVersion}")
+    testImplementation testFixtures("io.mantisrx:mantis-control-plane-core:${mantisVersion}")
     testImplementation libraries.commonsIo
     testImplementation 'org.awaitility:awaitility:4.2.0'
 }
@@ -127,8 +127,8 @@ tasks.withType(Test) {
 }
 
 tasks.named('compileJava') {
-    dependsOn project(':mantis-control-plane:mantis-control-plane-core').tasks.named('jar')
+    dependsOn siblingTask('mantis-control-plane-api', ':mantis-control-plane-core:jar')
 }
 tasks.named('delombok') {
-    dependsOn project(':mantis-control-plane:mantis-control-plane-core').tasks.named('jar')
+    dependsOn siblingTask('mantis-control-plane-api', ':mantis-control-plane-core:jar')
 }

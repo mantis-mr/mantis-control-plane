@@ -27,8 +27,8 @@ ext {
 }
 
 dependencies {
-    implementation project(':mantis-control-plane:mantis-control-plane-core')
-    implementation project(':mantis-control-plane:mantis-control-plane-server')
+    implementation "io.mantisrx:mantis-control-plane-core:${mantisVersion}"
+    implementation project(':mantis-control-plane-server')
 
     implementation platform('software.amazon.awssdk:bom:2.23.15')
     implementation 'software.amazon.awssdk:dynamodb'
@@ -43,8 +43,8 @@ dependencies {
     testImplementation libraries.junit4
     testImplementation libraries.mockitoCore3
     testImplementation "org.testng:testng:$testngVersion"
-    testImplementation testFixtures(project(":mantis-common"))
-    testImplementation testFixtures(project(":mantis-control-plane:mantis-control-plane-core"))
+    testImplementation testFixtures("io.mantisrx:mantis-common:${mantisVersion}")
+    testImplementation testFixtures("io.mantisrx:mantis-control-plane-core:${mantisVersion}")
     testImplementation libraries.commonsIo
     testImplementation "com.amazonaws:DynamoDBLocal:1.25.0"
 }
@@ -63,8 +63,8 @@ test {
 }
 
 tasks.named('compileJava') {
-    dependsOn project(':mantis-control-plane:mantis-control-plane-core').tasks.named('jar')
+    dependsOn siblingTask('mantis-control-plane-api', ':mantis-control-plane-core:jar')
 }
 tasks.named('delombok') {
-    dependsOn project(':mantis-control-plane:mantis-control-plane-core').tasks.named('jar')
+    dependsOn siblingTask('mantis-control-plane-api', ':mantis-control-plane-core:jar')
 }
